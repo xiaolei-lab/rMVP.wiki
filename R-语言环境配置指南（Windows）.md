@@ -40,3 +40,10 @@ In install.packages("rMVP_0.99.14.tar.gz", repos = NULL) :
 install.packages("F:\\Download\\rMVP_0.99.14.tar.gz", repos = NULL)
 ```
 此外您还可以利用 RGui 和 Rstudio 使用的图形化安装方式，如下图：
+#### RGui
+![380081-20181109220052663-37025031](https://user-images.githubusercontent.com/9551197/61345050-2452c900-a886-11e9-9d80-1cca477fdd9b.png)
+#### Rstudio
+点击 Tools -> Install Packages...
+![Picture1](https://user-images.githubusercontent.com/9551197/61345273-05086b80-a887-11e9-9802-fadd6528c7fa.png)
+在弹出来的选择框中选择安装本地包以及路径
+![QQ20190717-113440](https://user-images.githubusercontent.com/9551197/61345288-0a65b600-a887-11e9-94c9-6841c9eb5dc3.png)
