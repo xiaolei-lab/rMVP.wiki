@@ -4,7 +4,7 @@
 2. RTools 一个用于在 Windows 平台编译包含 C++ 代码的 R Package 的工具包。[下载](https://mirrors.tuna.tsinghua.edu.cn/CRAN/bin/windows/Rtools/)
 3. Rstudio 一个友好的 R 语言的集成开发环境，(可选)。[下载](https://www.rstudio.com/products/rstudio/download/)
 
-## 可能遇见的错误
+## 常见的错误
 
 ### 1. RTools 未能正确安装
 ```
@@ -43,7 +43,7 @@ install.packages("F:\\Download\\rMVP_0.99.14.tar.gz", repos = NULL)
 #### RGui
 ![380081-20181109220052663-37025031](https://user-images.githubusercontent.com/9551197/61345050-2452c900-a886-11e9-9d80-1cca477fdd9b.png)
 #### Rstudio
-点击 Tools -> Install Packages...
-![Picture1](https://user-images.githubusercontent.com/9551197/61345273-05086b80-a887-11e9-9802-fadd6528c7fa.png)
-在弹出来的选择框中选择安装本地包以及路径
+点击 Tools -> Install Packages...  
+![Picture1](https://user-images.githubusercontent.com/9551197/61345273-05086b80-a887-11e9-9802-fadd6528c7fa.png)  
+在弹出来的选择框中选择安装本地包以及路径  
 ![QQ20190717-113440](https://user-images.githubusercontent.com/9551197/61345288-0a65b600-a887-11e9-94c9-6841c9eb5dc3.png)
