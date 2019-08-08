@@ -36,7 +36,7 @@ In install.packages("rMVP_0.99.14.tar.gz", repos = NULL) :
 ```
 
 在使用命令安装本地 package 时需要指定正确的路径，请修改为正确的路径，如果你下载的 rMVP 安装包在 F 盘的 Download 文件夹下，就要使用这样的命令，注意要在分隔文件夹的时候使用 `'\\'` 而不是 `'\'`
-```
+```R
 install.packages("F:\\Download\\rMVP_0.99.14.tar.gz", repos = NULL)
 ```
 此外您还可以利用 RGui 和 Rstudio 使用的图形化安装方式，如下图：
@@ -47,3 +47,15 @@ install.packages("F:\\Download\\rMVP_0.99.14.tar.gz", repos = NULL)
 ![Picture1](https://user-images.githubusercontent.com/9551197/61345273-05086b80-a887-11e9-9802-fadd6528c7fa.png)  
 在弹出来的选择框中选择安装本地包以及路径  
 ![QQ20190717-113440](https://user-images.githubusercontent.com/9551197/61345288-0a65b600-a887-11e9-94c9-6841c9eb5dc3.png)
+### 3. ssl 未被正确配置
+```R
+> devtools::install_github('xiaoleiLiubio/rMVP@0.99.14.1')
+Installation Failed: error setting certificate verify locations:
+  CAfile: microsoft-r-cacert.pem
+  CApath: none
+```
+在使用 devtools 从 Github 进行安装时，如果 SSL 没有被正确配置会出现证书的错误。可以输入以下命令临时取消掉对 SSL 证书的校验（这个配置会在重启 R 恢复原状）
+```R
+library(httr)
+set_config(config(ssl_verifypeer = 0L))
+```
