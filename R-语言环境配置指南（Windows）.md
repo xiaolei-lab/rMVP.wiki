@@ -26,35 +26,30 @@ Warning in install.packages :
 * 您在安装完成 RTools 之后没有重启您的 Rstudio 或者 RGui 程序。  
 解决方案：重启 R 之后再进行安装
 
-### 2. 未正确的指定安装包的路径
+### 2. 使用 install.packages 安装时镜像源配置不正确
+```R
+> install.packages("rMVP")
+Warning: unable to access index for repository https://mran.microsoft.com/snapsh ot/2018-08-01/src/contrib: 
+  cannot open URL 'https://mran.microsoft.com/snapshot/2018-08-01/src/contrib/PACKAGES'
+Warning message: package 'rMVP' is not available (for R version 3.5.1)
 ```
-Warning: invalid package ‘rMVP_0.99.14.tar.gz’
-Error: ERROR: no packages specified
-Warning message:
-In install.packages("rMVP_0.99.14.tar.gz", repos = NULL) :
-  installation of package ‘rMVP_0.99.14.tar.gz’ had non-zero exit status
+rMVP 在 2019-08-30 提交到 CRAN，如果您使用的是 Microsoft R Open ，其默认下载源可能是 MRAN 对 CRAN 的早期版本的镜像。
+
+解决方案：重新设置镜像源（这个配置会在重启 R 恢复原状）
+```R
+> options("repos" = c(CRAN="https://mirrors.tuna.tsinghua.edu.cn/CRAN/"))
 ```
 
-在使用命令安装本地 package 时需要指定正确的路径，请修改为正确的路径，如果你下载的 rMVP 安装包在 F 盘的 Download 文件夹下，就要使用这样的命令，注意要在分隔文件夹的时候使用 `'\\'` 而不是 `'\'`
-```R
-install.packages("F:\\Download\\rMVP_0.99.14.tar.gz", repos = NULL)
-```
-此外您还可以利用 RGui 和 Rstudio 使用的图形化安装方式，如下图：
-#### RGui
-![380081-20181109220052663-37025031](https://user-images.githubusercontent.com/9551197/61345050-2452c900-a886-11e9-9d80-1cca477fdd9b.png)
-#### Rstudio
-点击 Tools -> Install Packages...  
-![Picture1](https://user-images.githubusercontent.com/9551197/61345273-05086b80-a887-11e9-9802-fadd6528c7fa.png)  
-在弹出来的选择框中选择安装本地包以及路径  
-![QQ20190717-113440](https://user-images.githubusercontent.com/9551197/61345288-0a65b600-a887-11e9-94c9-6841c9eb5dc3.png)
-### 3. ssl 未被正确配置
+### 3. 使用 devtools 安装时 ssl 未被正确配置
 ```R
 > devtools::install_github('xiaoleiLiubio/rMVP@0.99.14.1')
 Installation Failed: error setting certificate verify locations:
   CAfile: microsoft-r-cacert.pem
   CApath: none
 ```
-在使用 devtools 从 Github 进行安装时，如果 SSL 没有被正确配置会出现证书的错误。可以输入以下命令临时取消掉对 SSL 证书的校验（这个配置会在重启 R 恢复原状）
+在使用 devtools 从 Github 进行安装时，如果 SSL 没有被正确配置会出现证书的错误。
+
+解决方案：可以输入以下命令临时取消掉对 SSL 证书的校验（这个配置会在重启 R 恢复原状）
 ```R
 library(httr)
 set_config(config(ssl_verifypeer = 0L))
