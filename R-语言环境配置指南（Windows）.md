@@ -32,6 +32,12 @@ Warning in install.packages :
 Warning: unable to access index for repository https://mran.microsoft.com/snapsh ot/2018-08-01/src/contrib: 
   cannot open URL 'https://mran.microsoft.com/snapshot/2018-08-01/src/contrib/PACKAGES'
 Warning message: package 'rMVP' is not available (for R version 3.5.1)
+
+或者
+
+> install.packages("rMVP")
+Warning in install.packages("rMVP"):
+  package 'rMVP' is not available (for R version 3.5.1)
 ```
 rMVP 在 2019-08-30 提交到 CRAN，如果您使用的是 Microsoft R Open ，其默认下载源可能是 MRAN 对 CRAN 的早期版本的镜像。
 
