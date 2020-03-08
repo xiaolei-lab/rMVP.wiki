@@ -4,6 +4,9 @@
 2. Clang for Mac 一个用于在 macOS 平台编译包含 C++ 代码的 R Package 的编译器。[下载](https://mirrors.tuna.tsinghua.edu.cn/CRAN/bin/macosx/tools/)
 3. Rstudio 一个友好的 R 语言的集成开发环境，(可选)。[下载](https://www.rstudio.com/products/rstudio/download/)
 
+## 推荐方式
+访问项目 https://github.com/rmacoslib/r-macos-rtools 从 release 页面下载一键配置工具，双击运行。
+
 ## 常见的错误
 
 ### 1.1 Clang 未能正确安装
