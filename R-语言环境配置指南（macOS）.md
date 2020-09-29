@@ -68,3 +68,31 @@ Installation Failed: error setting certificate verify locations:
 library(httr)
 set_config(config(ssl_verifypeer = 0L))
 ```
+
+## 在 R 4.0 以上的版本启用 OpenMP
+OpenMP 是一个流行的多线程并行框架，在 R 4.0 中如果您采用[官方指南](https://mac.r-project.org/tools/)配置编译环境的话将无法启用 OpenMP。  
+启用 OpenMP 需要做两件事情：1. 额外安装一个支持 OpenMP 的 Clang 编译器；2. 在用户配置文件中添加新编译器以及 OpenMP 相关的变量声明。
+
+```
+# 安装 llvm (clang 是 llvm 的一部分)
+brew install llvm
+
+# 创建并编辑配置文件
+mkdir -p ~/.R
+
+cat << 'EOF' >> ~/.R/Makevars
+CC=/usr/local/opt/llvm/bin/clang
+CXX=/usr/local/opt/llvm/bin/clang++
+CXX11=/usr/local/opt/llvm/bin/clang++
+CXX14=/usr/local/opt/llvm/bin/clang++
+CXX17=/usr/local/opt/llvm/bin/clang++
+CXX1X=/usr/local/opt/llvm/bin/clang++
+LDFLAGS=-L/usr/local/opt/llvm/lib
+CXXFLAGS=-I/usr/local/opt/llvm/include
+SHLIB_OPENMP_CFLAGS=-fopenmp
+SHLIB_OPENMP_CXXFLAGS=-fopenmp
+SHLIB_OPENMP_FFLAGS=-fopenmp
+SHLIB_OPENMP_FCFLAGS=-fopenmp
+EOF
+
+```
