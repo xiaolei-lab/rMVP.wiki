@@ -19,3 +19,21 @@ R> capabilities()
 
 1. install X11 or
 2. set 'bitmapType' to 'cairo' by `option(bitmapType = 'cairo')`
+
+## OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+
+```
+OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+address 0x6f0, cause 'memory not mapped'
+An irrecoverable exception occurred. R is aborting now ...
+OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option.
+```
+
+If you encounter a problem similar to the above, it means that the linear algebra backend used by your R conflicts with the parallel strategy of rMVP. You can solve this problem by the following methods
+1. Using Microsoft R Open (https://mran.microsoft.com/open) or
+2. Recompile OpenBLAS and set the compile option USE_OPENMP=1
